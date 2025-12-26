@@ -474,69 +474,69 @@ export default function PostDetail() {
                 ))}
               </div>
             </motion.div>
-          </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="space-y-6 lg:sticky lg:bottom-6 lg:top-auto lg:self-end lg:max-h-[calc(100vh-8rem)] lg:overflow-auto">
-              {/* Actions */}
-              <Card>
-                <CardContent className="p-6 space-y-4">
-                  <Button
-                    onClick={toggleFavorite}
-                    variant={isFavorited ? "default" : "outline"}
-                    className="w-full"
-                    data-testid="favorite-btn"
-                  >
-                    <Heart className={`h-4 w-4 mr-2 ${isFavorited ? 'fill-current' : ''}`} />
-                    {isFavorited ? 'Favoritado' : 'Favoritar'}
-                  </Button>
-
-                  <Button
-                    onClick={handleShare}
-                    variant="outline"
-                    className="w-full"
-                    data-testid="share-btn"
-                  >
-                    <Share2 className="h-4 w-4 mr-2" />
-                    Compartilhar
-                  </Button>
-                </CardContent>
-              </Card>
-
-              {/* Files */}
-              {post.files && post.files.length > 0 && (
+            {/* Sidebar - Next to Comments */}
+            <div className="lg:col-span-1">
+              <div className="space-y-6 lg:sticky lg:top-32">
+                {/* Actions */}
                 <Card>
                   <CardContent className="p-6 space-y-4">
-                    <h3 className="font-heading font-semibold text-lg">Arquivos</h3>
-                    <div className="space-y-2">
-                      {post.files.map((file, index) => (
-                        <Button
-                          key={index}
-                          variant="outline"
-                          className="w-full justify-start"
-                          onClick={() => handleDownload(file)}
-                          data-testid={`download-file-btn-${index}`}
-                        >
-                          <Download className="h-4 w-4 mr-2" />
-                          <span className="truncate">{file.filename}</span>
-                        </Button>
-                      ))}
-                    </div>
+                    <Button
+                      onClick={toggleFavorite}
+                      variant={isFavorited ? "default" : "outline"}
+                      className="w-full"
+                      data-testid="favorite-btn"
+                    >
+                      <Heart className={`h-4 w-4 mr-2 ${isFavorited ? 'fill-current' : ''}`} />
+                      {isFavorited ? 'Favoritado' : 'Favoritar'}
+                    </Button>
+
+                    <Button
+                      onClick={handleShare}
+                      variant="outline"
+                      className="w-full"
+                      data-testid="share-btn"
+                    >
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Compartilhar
+                    </Button>
                   </CardContent>
                 </Card>
-              )}
 
-              {/* Admin Info */}
-              <Card>
-                <CardContent className="p-6 space-y-2">
-                  <h3 className="font-heading font-semibold text-lg">Admin</h3>
-                  <p className="text-muted-foreground">{post.author_username}</p>
-                  <p className="text-sm text-muted-foreground">
-                    Publicado em {new Date(post.created_at).toLocaleDateString('pt-BR')}
-                  </p>
-                </CardContent>
-              </Card>
+                {/* Files */}
+                {post.files && post.files.length > 0 && (
+                  <Card>
+                    <CardContent className="p-6 space-y-4">
+                      <h3 className="font-heading font-semibold text-lg">Arquivos</h3>
+                      <div className="space-y-2">
+                        {post.files.map((file, index) => (
+                          <Button
+                            key={index}
+                            variant="outline"
+                            className="w-full justify-start"
+                            onClick={() => handleDownload(file)}
+                            data-testid={`download-file-btn-${index}`}
+                          >
+                            <Download className="h-4 w-4 mr-2" />
+                            <span className="truncate">{file.filename}</span>
+                          </Button>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Admin Info */}
+                <Card>
+                  <CardContent className="p-6 space-y-2">
+                    <h3 className="font-heading font-semibold text-lg">Admin</h3>
+                    <p className="text-muted-foreground">{post.author_username}</p>
+                    <p className="text-sm text-muted-foreground">
+                      Publicado em {new Date(post.created_at).toLocaleDateString('pt-BR')}
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         </div>
