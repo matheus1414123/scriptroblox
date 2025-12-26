@@ -28,7 +28,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2 transition-all duration-300 hover:scale-105" data-testid="logo-link">
             <div className="text-2xl font-heading font-bold tracking-tight">
-              Creator<span className="text-[hsl(var(--brand-accent))]">Hub</span>
+              Devora<span className="text-[hsl(var(--brand-accent))]">Script</span>
             </div>
           </Link>
 
