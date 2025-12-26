@@ -134,6 +134,7 @@ export default function PostDetail() {
   if (!post) return null;
 
   const videoFile = post.files?.find(f => f.file_type === 'video');
+  const hasYoutubeVideo = post.youtube_url && post.youtube_url.trim() !== '';
 
   return (
     <div className="min-h-screen py-12 px-6" data-testid="post-detail-page">
@@ -157,7 +158,21 @@ export default function PostDetail() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              {videoFile ? (
+              {hasYoutubeVideo ? (
+                <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="youtube-player">
+                  <ReactPlayer
+                    url={post.youtube_url}
+                    controls
+                    width="100%"
+                    height="100%"
+                    config={{
+                      youtube: {
+                        playerVars: { showinfo: 1 }
+                      }
+                    }}
+                  />
+                </div>
+              ) : videoFile ? (
                 <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="video-player">
                   <ReactPlayer
                     url={`${process.env.REACT_APP_BACKEND_URL}${videoFile.filepath}`}
@@ -166,8 +181,6 @@ export default function PostDetail() {
                     height="100%"
                   />
                 </div>
-              ) : post.youtube_url ? (
-                <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="youtube-player">
                   <ReactPlayer
                     url={post.youtube_url}
                     controls
