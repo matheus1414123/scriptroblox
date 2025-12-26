@@ -181,13 +181,6 @@ export default function PostDetail() {
                     height="100%"
                   />
                 </div>
-                  <ReactPlayer
-                    url={post.youtube_url}
-                    controls
-                    width="100%"
-                    height="100%"
-                  />
-                </div>
               ) : post.cover_image ? (
                 <img
                   src={`${process.env.REACT_APP_BACKEND_URL}${post.cover_image}`}
