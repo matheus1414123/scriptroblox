@@ -238,11 +238,11 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="cover_image">Imagem de Capa</Label>
+                  <Label htmlFor="cover_image">Imagem de Capa (todos os formatos)</Label>
                   <Input
                     id="cover_image"
                     type="file"
-                    accept="image/*"
+                    accept="image/*,.jpg,.jpeg,.png,.gif,.bmp,.webp,.svg,.ico"
                     onChange={(e) => setCoverImage(e.target.files[0])}
                     data-testid="post-cover-input"
                   />
