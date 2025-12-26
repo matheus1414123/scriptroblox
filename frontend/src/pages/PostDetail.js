@@ -384,9 +384,7 @@ export default function PostDetail() {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div
-              className="space-y-6 lg:sticky lg:top-32"
-            >
+            <div className="space-y-6">
               {/* Actions */}
               <Card>
                 <CardContent className="p-6 space-y-4">
