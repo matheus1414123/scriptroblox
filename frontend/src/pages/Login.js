@@ -74,7 +74,18 @@ export default function Login() {
               </div>
             )}
             <div className="space-y-2">
-              <Label htmlFor="password">Senha</Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password">Senha</Label>
+                {isLogin && (
+                  <Link
+                    to="/forgot-password"
+                    className="text-xs text-[hsl(var(--brand-accent))] hover:underline"
+                    data-testid="forgot-password-link"
+                  >
+                    Esqueceu a senha?
+                  </Link>
+                )}
+              </div>
               <Input
                 id="password"
                 type="password"
