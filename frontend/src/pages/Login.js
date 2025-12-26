@@ -22,7 +22,7 @@ export default function Login() {
 
     try {
       if (isLogin) {
-        await login(email, password);
+        await login(username, password);
         toast.success('Login realizado com sucesso!');
       } else {
         await register(username, email, password);
@@ -49,30 +49,30 @@ export default function Login() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="username">Nome de usuário</Label>
+              <Input
+                id="username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+                data-testid="username-input"
+              />
+            </div>
             {!isLogin && (
               <div className="space-y-2">
-                <Label htmlFor="username">Nome de usuário</Label>
+                <Label htmlFor="email">Email (para recuperação de senha)</Label>
                 <Input
-                  id="username"
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   required
-                  data-testid="username-input"
+                  data-testid="email-input"
                 />
               </div>
             )}
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                data-testid="email-input"
-              />
-            </div>
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>
               <Input
