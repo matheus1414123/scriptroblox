@@ -157,8 +157,15 @@ export default function PostDetail() {
   const videoFile = post.files?.find(f => f.file_type === 'video');
   const hasYoutubeVideo = post.youtube_url && post.youtube_url.trim() !== '';
   
-  // Debug log
-  console.log('Post data:', { youtube_url: post.youtube_url, hasYoutubeVideo, videoFile });
+  // Extract YouTube video ID
+  const getYoutubeId = (url) => {
+    if (!url) return null;
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    return (match && match[2].length === 11) ? match[2] : null;
+  };
+  
+  const youtubeId = hasYoutubeVideo ? getYoutubeId(post.youtube_url) : null;
 
   return (
     <div className="min-h-screen py-12 px-6" data-testid="post-detail-page">
