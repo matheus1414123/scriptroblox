@@ -72,9 +72,9 @@ export default function Home() {
             className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-none"
             data-testid="hero-title"
           >
-            Descubra Scripts e
+            Bem-vindo ao
             <br />
-            <span className="text-[hsl(var(--brand-accent))]">Recursos Incríveis</span>
+            <span className="text-[hsl(var(--brand-accent))]">DevoraScript</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
