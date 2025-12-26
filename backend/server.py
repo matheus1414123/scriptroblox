@@ -225,28 +225,102 @@ async def get_me(current_user: User = Depends(get_current_user)):
 
 @api_router.post("/auth/forgot-password")
 async def forgot_password(request: ForgotPasswordRequest):
-    """Request password reset - mocked (doesn't send real email)"""
+    """Send verification code via email using Resend"""
     user = await db.users.find_one({"email": request.email}, {"_id": 0})
     if not user:
         # Don't reveal if email exists for security
-        return {"message": "Se o email existir, você receberá instruções para redefinir sua senha"}
+        return {"message": "Se o email existir, você receberá um código de verificação"}
     
-    # In production, you would:
-    # 1. Generate a reset token
-    # 2. Store it with expiration
-    # 3. Send email with reset link
+    # Generate 6-digit verification code
+    verification_code = str(random.randint(100000, 999999))
     
-    # For now, just log it (mocked)
-    logger.info(f"Password reset requested for email: {request.email}")
+    # Store code in database with expiration (10 minutes)
+    expiration = datetime.now(timezone.utc) + timedelta(minutes=10)
     
-    return {"message": "Se o email existir, você receberá instruções para redefinir sua senha"}
+    await db.verification_codes.update_one(
+        {"email": request.email},
+        {
+            "$set": {
+                "code": verification_code,
+                "expires_at": expiration.isoformat(),
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+        },
+        upsert=True
+    )
+    
+    # Send email via Resend
+    try:
+        params = {
+            "from": EMAIL_FROM,
+            "to": [request.email],
+            "subject": "Código de Verificação - Recuperação de Senha",
+            "html": f"""
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #6366f1;">Recuperação de Senha</h2>
+                    <p>Você solicitou a recuperação de senha.</p>
+                    <p>Use o código abaixo para redefinir sua senha:</p>
+                    <div style="background-color: #f3f4f6; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0;">
+                        <h1 style="color: #6366f1; font-size: 36px; margin: 0; letter-spacing: 8px;">{verification_code}</h1>
+                    </div>
+                    <p style="color: #666;">Este código expira em 10 minutos.</p>
+                    <p style="color: #666; font-size: 12px;">Se você não solicitou esta recuperação, ignore este email.</p>
+                </div>
+            """
+        }
+        
+        email_response = resend.Emails.send(params)
+        logger.info(f"Verification code sent to {request.email}. Code: {verification_code}")
+        
+        return {"message": "Código de verificação enviado para seu email"}
+    
+    except Exception as e:
+        logger.error(f"Failed to send email: {str(e)}")
+        raise HTTPException(status_code=500, detail="Erro ao enviar email")
+
+@api_router.post("/auth/verify-code")
+async def verify_code(request: VerifyCodeRequest):
+    """Verify the code sent to email"""
+    code_doc = await db.verification_codes.find_one({"email": request.email}, {"_id": 0})
+    
+    if not code_doc:
+        raise HTTPException(status_code=400, detail="Código não encontrado")
+    
+    # Check if code expired
+    expires_at = datetime.fromisoformat(code_doc["expires_at"])
+    if datetime.now(timezone.utc) > expires_at:
+        await db.verification_codes.delete_one({"email": request.email})
+        raise HTTPException(status_code=400, detail="Código expirado. Solicite um novo código")
+    
+    # Verify code
+    if code_doc["code"] != request.code:
+        raise HTTPException(status_code=400, detail="Código inválido")
+    
+    return {"message": "Código verificado com sucesso"}
 
 @api_router.post("/auth/reset-password")
 async def reset_password(request: ResetPasswordRequest):
-    """Reset password - simplified version without token"""
+    """Reset password after code verification"""
+    # Verify code one more time
+    code_doc = await db.verification_codes.find_one({"email": request.email}, {"_id": 0})
+    
+    if not code_doc:
+        raise HTTPException(status_code=400, detail="Código não encontrado")
+    
+    # Check if code expired
+    expires_at = datetime.fromisoformat(code_doc["expires_at"])
+    if datetime.now(timezone.utc) > expires_at:
+        await db.verification_codes.delete_one({"email": request.email})
+        raise HTTPException(status_code=400, detail="Código expirado")
+    
+    # Verify code
+    if code_doc["code"] != request.code:
+        raise HTTPException(status_code=400, detail="Código inválido")
+    
+    # Check if user exists
     user = await db.users.find_one({"email": request.email}, {"_id": 0})
     if not user:
-        raise HTTPException(status_code=404, detail="Email não encontrado")
+        raise HTTPException(status_code=404, detail="Usuário não encontrado")
     
     # Hash new password
     new_hash = hash_password(request.new_password)
@@ -256,6 +330,9 @@ async def reset_password(request: ResetPasswordRequest):
         {"email": request.email},
         {"$set": {"password_hash": new_hash}}
     )
+    
+    # Delete used verification code
+    await db.verification_codes.delete_one({"email": request.email})
     
     logger.info(f"Password reset successful for email: {request.email}")
     
