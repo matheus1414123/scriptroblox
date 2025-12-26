@@ -294,6 +294,9 @@ async def create_post(
     tags_list = [t.strip() for t in tags.split(",") if t.strip()]
     categories_list = [c.strip() for c in categories.split(",") if c.strip()]
     
+    # Display "Admin" instead of username for admin user
+    display_name = "Admin" if current_user.is_admin else current_user.username
+    
     post = Post(
         id=post_id,
         title=title,
@@ -306,7 +309,7 @@ async def create_post(
         created_at=datetime.now(timezone.utc).isoformat(),
         updated_at=datetime.now(timezone.utc).isoformat(),
         author_id=current_user.id,
-        author_username=current_user.username,
+        author_username=display_name,
         stats=PostStats()
     )
     
