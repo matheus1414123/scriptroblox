@@ -372,6 +372,24 @@ async def increment_download(post_id: str):
     await db.posts.update_one({"id": post_id}, {"$inc": {"stats.downloads": 1}})
     return {"message": "Download counted"}
 
+@api_router.get("/download/{filename}")
+async def download_file(filename: str):
+    from fastapi.responses import FileResponse
+    file_path = UPLOADS_DIR / filename
+    
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="File not found")
+    
+    # Force download instead of opening in browser
+    return FileResponse(
+        path=file_path,
+        filename=filename,
+        media_type='application/octet-stream',
+        headers={
+            "Content-Disposition": f"attachment; filename={filename}"
+        }
+    )
+
 # ============= FAVORITES =============
 
 @api_router.post("/posts/{post_id}/favorite")
