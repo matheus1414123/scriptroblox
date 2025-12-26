@@ -460,6 +460,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Mount static files for uploads (after CORS to ensure public access)
+app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
