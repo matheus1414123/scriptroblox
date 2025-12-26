@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Textarea } from '../components/ui/textarea';
-import { Heart, Download, Eye, MessageSquare, Share2, ArrowLeft } from 'lucide-react';
+import { Heart, Download, Eye, MessageSquare, Share2, ArrowLeft, Edit, Trash2, Check, X } from 'lucide-react';
 import { toast } from 'sonner';
 import ReactPlayer from 'react-player';
 import { motion } from 'framer-motion';
@@ -20,6 +20,8 @@ export default function PostDetail() {
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState('');
   const [replyingTo, setReplyingTo] = useState(null);
+  const [editingComment, setEditingComment] = useState(null);
+  const [editContent, setEditContent] = useState('');
   const [isFavorited, setIsFavorited] = useState(false);
   const [loading, setLoading] = useState(true);
 
