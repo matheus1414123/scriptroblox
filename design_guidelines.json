@@ -1,0 +1,230 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "CreatorHub",
+      "persona": "E1 - The Anti-AI Designer",
+      "tone": "Modern, Minimalist, Content-First, High-Contrast",
+      "archetype": "Swiss & High-Contrast (Archetype 4) with Electric Accents"
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "installation": "import '@fontsource/outfit'; import '@fontsource/inter'; import '@fontsource/jetbrains-mono';",
+      "rules": [
+        "Headings (H1-H3) must use Outfit. Font weight: 600 or 700.",
+        "Body text must use Inter. Font weight: 400 or 500.",
+        "Code snippets and technical data must use JetBrains Mono.",
+        "H1 size: text-5xl md:text-7xl tracking-tight leading-none.",
+        "H2 size: text-3xl md:text-4xl tracking-tight.",
+        "Section headers: Uppercase, tracking-widest, text-xs, font-bold, text-muted-foreground."
+      ]
+    },
+    "colors": {
+      "palette": {
+        "light": {
+          "background": "#ffffff",
+          "foreground": "#09090b",
+          "card": "#ffffff",
+          "card_foreground": "#09090b",
+          "popover": "#ffffff",
+          "popover_foreground": "#09090b",
+          "primary": "#18181b",
+          "primary_foreground": "#fafafa",
+          "secondary": "#f4f4f5",
+          "secondary_foreground": "#18181b",
+          "muted": "#f4f4f5",
+          "muted_foreground": "#71717a",
+          "accent": "#f4f4f5",
+          "accent_foreground": "#18181b",
+          "destructive": "#ef4444",
+          "destructive_foreground": "#fafafa",
+          "border": "#e4e4e7",
+          "input": "#e4e4e7",
+          "ring": "#18181b"
+        },
+        "dark": {
+          "background": "#09090b",
+          "foreground": "#fafafa",
+          "card": "#09090b",
+          "card_foreground": "#fafafa",
+          "popover": "#09090b",
+          "popover_foreground": "#fafafa",
+          "primary": "#fafafa",
+          "primary_foreground": "#18181b",
+          "secondary": "#27272a",
+          "secondary_foreground": "#fafafa",
+          "muted": "#27272a",
+          "muted_foreground": "#a1a1aa",
+          "accent": "#27272a",
+          "accent_foreground": "#fafafa",
+          "destructive": "#7f1d1d",
+          "destructive_foreground": "#fafafa",
+          "border": "#27272a",
+          "input": "#27272a",
+          "ring": "#d4d4d8"
+        },
+        "brand_accent": {
+          "default": "#6366f1",
+          "hover": "#4f46e5",
+          "description": "Electric Indigo for primary CTAs and active states to cut through the monochrome."
+        }
+      },
+      "rules": [
+        "Never use pure black (#000000). Use Zinc-950 (#09090b).",
+        "Dark mode backgrounds should be deep zinc, not true black.",
+        "Borders in dark mode must be subtle (opacity 10-20%).",
+        "Primary buttons should use the Brand Accent color when the action is 'Conversion' (e.g., Download, Subscribe).",
+        "Secondary actions should be monochrome (Outline or Ghost)."
+      ]
+    },
+    "spacing": {
+      "scale": "Tailwind Default + Extended",
+      "rules": [
+        "Use generous padding. Minimum p-6 for cards.",
+        "Section spacing: py-24 or py-32.",
+        "Grid gaps: gap-6 or gap-8 for lists, gap-4 for dashboards.",
+        "Container max-width: max-w-7xl for main content, max-w-screen-2xl for dashboards."
+      ]
+    },
+    "visual_enhancers": {
+      "glassmorphism": {
+        "usage": "Sticky headers, modal overlays, toast notifications.",
+        "classes": "bg-background/80 backdrop-blur-xl border-b border-border/50"
+      },
+      "borders": {
+        "usage": "Cards, inputs, separators.",
+        "style": "1px solid border-border. Rounded-xl or Rounded-2xl."
+      },
+      "shadows": {
+        "usage": "Hover states, dropdowns, modals.",
+        "classes": "shadow-lg shadow-black/5 dark:shadow-black/20"
+      },
+      "gradients": {
+        "usage": "Subtle background glows, text gradients for hero.",
+        "style": "bg-gradient-to-br from-zinc-100 to-zinc-50 dark:from-zinc-900 dark:to-zinc-950"
+      }
+    },
+    "motion": {
+      "library": "framer-motion",
+      "transitions": {
+        "default": "transition-all duration-300 ease-out",
+        "hover": "scale-[1.02] shadow-xl"
+      },
+      "rules": [
+        "Page transitions: Opacity fade + slight y-axis slide.",
+        "List items: Staggered entrance animation.",
+        "Buttons: Active scale down (0.95)."
+      ]
+    }
+  },
+  "components": {
+    "buttons": {
+      "path": "/app/frontend/src/components/ui/button.jsx",
+      "style": "Pill-shaped or slightly rounded (rounded-md). High contrast.",
+      "variants": ["default", "destructive", "outline", "secondary", "ghost", "link"]
+    },
+    "cards": {
+      "path": "/app/frontend/src/components/ui/card.jsx",
+      "style": "Minimalist. No shadow by default, shadow-lg on hover. Border-border.",
+      "content_padding": "p-6"
+    },
+    "inputs": {
+      "path": "/app/frontend/src/components/ui/input.jsx",
+      "style": "Flat, border-input, focus:ring-2 focus:ring-ring focus:ring-offset-2"
+    },
+    "dialogs": {
+      "path": "/app/frontend/src/components/ui/dialog.jsx",
+      "style": "Glassmorphism overlay. Clean modal with generous padding."
+    },
+    "toasts": {
+      "library": "sonner",
+      "path": "/app/frontend/src/components/ui/sonner.jsx",
+      "position": "bottom-right"
+    }
+  },
+  "layouts": {
+    "home_page": {
+      "type": "Bento Grid (Mode A)",
+      "structure": "Hero Section (Full width) -> Featured Scripts (Grid) -> Recent Uploads (List) -> Categories (Row)",
+      "grid_classes": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+    },
+    "admin_dashboard": {
+      "type": "Control Room Grid (Mode B)",
+      "structure": "Sidebar (Fixed) + Main Content (Scrollable). Stats Row -> Recent Activity Table -> Quick Actions",
+      "grid_classes": "grid grid-cols-1 md:grid-cols-4 gap-4"
+    },
+    "detail_page": {
+      "type": "Split View",
+      "structure": "Left: Media Preview (Video/Image) sticky. Right: Metadata, Description, Download Buttons, Comments.",
+      "classes": "grid grid-cols-1 lg:grid-cols-3 gap-12"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_backgrounds": [
+        {
+          "url": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHRlY2hub2xvZ3klMjBjb2RlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NjY3MTIyMTh8MA&ixlib=rb-4.1.0&q=85",
+          "category": "hero",
+          "description": "Dark code monitor, good for developer vibe"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1765445665883-085301570c87?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMHRlY2hub2xvZ3klMjBjb2RlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NjY3MTIyMTh8MA&ixlib=rb-4.1.0&q=85",
+          "category": "hero",
+          "description": "Glitch art, modern tech feel"
+        }
+      ],
+      "placeholders": [
+        {
+          "url": "https://images.unsplash.com/photo-1587522630593-3b9e5f3255f2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwd29ya3NwYWNlJTIwc2V0dXB8ZW58MHx8fHwxNzY2NzEyMjIwfDA&ixlib=rb-4.1.0&q=85",
+          "category": "card_cover",
+          "description": "Minimalist workspace, clean"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1740743942423-e3573d2fe2ce?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhYnN0cmFjdCUyMDNkJTIwc2hhcGVzfGVufDB8fHx8MTc2NjcxMjIyMXww&ixlib=rb-4.1.0&q=85",
+          "category": "card_cover",
+          "description": "Abstract 3D shapes, creative"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1760548425298-22aa4b60fc16?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMHRlY2hub2xvZ3klMjBjb2RlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NjY3MTIyMTh8MA&ixlib=rb-4.1.0&q=85",
+          "category": "card_cover",
+          "description": "Code snippet close up"
+        }
+      ]
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred": ["Download", "Heart", "MessageSquare", "Share2", "FileText", "Video", "Code", "User", "Settings", "LogOut", "Moon", "Sun"]
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": [
+      "Follow the 'Swiss & High-Contrast' archetype. Keep it clean, grid-based, and typography-led.",
+      "Implement the Dark/Light mode toggle immediately in the Navbar.",
+      "Use the provided image URLs for placeholders. Do not leave empty gray boxes.",
+      "Ensure all interactive elements have hover states (scale or color change).",
+      "Use 'Outfit' font for all Headings and 'Inter' for body text.",
+      "For the Admin Dashboard, prioritize density and data visibility over decorative elements."
+    ],
+    "specific_pages": {
+      "home": "Create a visually striking Hero section with one of the abstract backgrounds. Use a 'Bento' grid for the latest scripts.",
+      "details": "The video player or file preview must be the focal point. Use a sticky sidebar for the download/favorite actions.",
+      "admin": "Use a sidebar layout. The table component should be dense and sortable."
+    },
+    "accessibility": [
+      "Ensure contrast ratios are met (4.5:1 for normal text).",
+      "Add aria-labels to all icon-only buttons.",
+      "Support keyboard navigation for the file grid."
+    ]
+  },
+  "universal_guidelines": [
+    "Do not use generic centered layouts. Use asymmetry.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for sticky elements.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive elements MUST include a data-testid attribute."
+  ]
+}
