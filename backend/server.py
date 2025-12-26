@@ -205,6 +205,44 @@ async def login(credentials: UserLogin):
 async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
 
+@api_router.post("/auth/forgot-password")
+async def forgot_password(email: EmailStr):
+    """Request password reset - mocked (doesn't send real email)"""
+    user = await db.users.find_one({"email": email}, {"_id": 0})
+    if not user:
+        # Don't reveal if email exists for security
+        return {"message": "Se o email existir, você receberá instruções para redefinir sua senha"}
+    
+    # In production, you would:
+    # 1. Generate a reset token
+    # 2. Store it with expiration
+    # 3. Send email with reset link
+    
+    # For now, just log it (mocked)
+    logger.info(f"Password reset requested for email: {email}")
+    
+    return {"message": "Se o email existir, você receberá instruções para redefinir sua senha"}
+
+@api_router.post("/auth/reset-password")
+async def reset_password(email: EmailStr, new_password: str):
+    """Reset password - simplified version without token"""
+    user = await db.users.find_one({"email": email}, {"_id": 0})
+    if not user:
+        raise HTTPException(status_code=404, detail="Email não encontrado")
+    
+    # Hash new password
+    new_hash = hash_password(new_password)
+    
+    # Update password
+    await db.users.update_one(
+        {"email": email},
+        {"$set": {"password_hash": new_hash}}
+    )
+    
+    logger.info(f"Password reset successful for email: {email}")
+    
+    return {"message": "Senha redefinida com sucesso!"}
+
 # ============= POST ROUTES =============
 
 @api_router.get("/posts")
