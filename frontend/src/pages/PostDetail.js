@@ -118,9 +118,30 @@ export default function PostDetail() {
     }
   };
 
-  const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
-    toast.success('Link copiado!');
+  const handleShare = async () => {
+    try {
+      // Try Clipboard API first
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success('Link copiado!');
+    } catch (error) {
+      // Fallback: create temporary input and copy
+      try {
+        const input = document.createElement('input');
+        input.value = window.location.href;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        toast.success('Link copiado!');
+      } catch (fallbackError) {
+        // Last resort: show the link
+        toast.info(`Link: ${window.location.href}`, {
+          duration: 5000
+        });
+      }
+    }
   };
 
   if (loading) {
