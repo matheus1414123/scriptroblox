@@ -135,6 +135,37 @@ export default function PostDetail() {
     }
   };
 
+  const handleEditComment = async (commentId) => {
+    try {
+      await axios.put(
+        `${API}/comments/${commentId}?content=${encodeURIComponent(editContent)}`,
+        {},
+        getAuthHeaders()
+      );
+      setEditingComment(null);
+      setEditContent('');
+      fetchComments();
+      toast.success('Comentário atualizado!');
+    } catch (error) {
+      toast.error('Erro ao editar comentário');
+    }
+  };
+
+  const handleDeleteComment = async (commentId) => {
+    if (!window.confirm('Tem certeza que deseja deletar este comentário?')) {
+      return;
+    }
+
+    try {
+      await axios.delete(`${API}/comments/${commentId}`, getAuthHeaders());
+      fetchComments();
+      fetchPost();
+      toast.success('Comentário deletado!');
+    } catch (error) {
+      toast.error('Erro ao deletar comentário');
+    }
+  };
+
   const handleShare = async () => {
     try {
       // Try Clipboard API first
