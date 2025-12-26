@@ -11,23 +11,39 @@ import { ArrowLeft } from 'lucide-react';
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function ForgotPassword() {
-  const [step, setStep] = useState(1); // 1: Enter email, 2: Reset password
+  const [step, setStep] = useState(1); // 1: Enter email, 2: Enter code, 3: Reset password
   const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleRequestReset = async (e) => {
+  const handleRequestCode = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     try {
       await axios.post(`${API}/auth/forgot-password`, { email });
-      toast.success('Instruções enviadas! Como o sistema é mocado, você pode prosseguir para redefinir a senha.');
+      toast.success('Código de verificação enviado para seu email!');
       setStep(2);
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Erro ao processar requisição');
+      toast.error(error.response?.data?.detail || 'Erro ao enviar código');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyCode = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      await axios.post(`${API}/auth/verify-code`, { email, code });
+      toast.success('Código verificado! Agora defina sua nova senha.');
+      setStep(3);
+    } catch (error) {
+      toast.error(error.response?.data?.detail || 'Código inválido ou expirado');
     } finally {
       setLoading(false);
     }
@@ -51,6 +67,7 @@ export default function ForgotPassword() {
     try {
       await axios.post(`${API}/auth/reset-password`, {
         email,
+        code,
         new_password: newPassword
       });
       toast.success('Senha redefinida com sucesso! Faça login com sua nova senha.');
@@ -67,17 +84,19 @@ export default function ForgotPassword() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-2">
           <CardTitle className="text-3xl font-heading font-bold tracking-tight" data-testid="forgot-password-title">
-            {step === 1 ? 'Recuperar Senha' : 'Redefinir Senha'}
+            {step === 1 && 'Recuperar Senha'}
+            {step === 2 && 'Código de Verificação'}
+            {step === 3 && 'Nova Senha'}
           </CardTitle>
           <CardDescription data-testid="forgot-password-description">
-            {step === 1 
-              ? 'Digite seu email para recuperar a senha' 
-              : 'Digite sua nova senha'}
+            {step === 1 && 'Digite seu email para receber o código'}
+            {step === 2 && 'Digite o código de 6 dígitos enviado para seu email'}
+            {step === 3 && 'Digite sua nova senha'}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {step === 1 ? (
-            <form onSubmit={handleRequestReset} className="space-y-4">
+          {step === 1 && (
+            <form onSubmit={handleRequestCode} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
@@ -94,12 +113,56 @@ export default function ForgotPassword() {
                 type="submit"
                 className="w-full bg-[hsl(var(--brand-accent))] hover:bg-[hsl(var(--brand-accent-hover))]"
                 disabled={loading}
-                data-testid="request-reset-btn"
+                data-testid="request-code-btn"
               >
-                {loading ? 'Enviando...' : 'Enviar Instruções'}
+                {loading ? 'Enviando...' : 'Enviar Código'}
               </Button>
             </form>
-          ) : (
+          )}
+
+          {step === 2 && (
+            <form onSubmit={handleVerifyCode} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="code">Código de Verificação</Label>
+                <Input
+                  id="code"
+                  type="text"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  required
+                  maxLength={6}
+                  placeholder="000000"
+                  className="text-center text-2xl tracking-widest font-mono"
+                  data-testid="code-input"
+                />
+                <p className="text-xs text-muted-foreground text-center">
+                  Enviado para: {email}
+                </p>
+              </div>
+              <Button
+                type="submit"
+                className="w-full bg-[hsl(var(--brand-accent))] hover:bg-[hsl(var(--brand-accent-hover))]"
+                disabled={loading}
+                data-testid="verify-code-btn"
+              >
+                {loading ? 'Verificando...' : 'Verificar Código'}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full"
+                onClick={() => {
+                  setStep(1);
+                  setCode('');
+                }}
+                data-testid="resend-code-btn"
+              >
+                Reenviar código
+              </Button>
+            </form>
+          )}
+
+          {step === 3 && (
             <form onSubmit={handleResetPassword} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="new-password">Nova Senha</Label>
