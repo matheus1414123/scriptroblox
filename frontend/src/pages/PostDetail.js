@@ -219,18 +219,17 @@ export default function PostDetail() {
                 </div>
               ) : videoFile ? (
                 <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="video-player">
-                  <ReactPlayer
-                    url={`${process.env.REACT_APP_BACKEND_URL}${videoFile.filepath}`}
-                    controls={true}
+                  <video
+                    src={`${process.env.REACT_APP_BACKEND_URL}/api/file/${videoFile.filepath.split('/').pop()}`}
+                    controls
                     width="100%"
                     height="100%"
-                    playing={false}
-                    onError={(e) => console.error('Video error:', e)}
+                    className="w-full h-full"
                   />
                 </div>
               ) : post.cover_image ? (
                 <img
-                  src={`${process.env.REACT_APP_BACKEND_URL}${post.cover_image}`}
+                  src={`${process.env.REACT_APP_BACKEND_URL}/api/file/${post.cover_image.split('/').pop()}`}
                   alt={post.title}
                   className="w-full rounded-xl"
                   data-testid="cover-image"
