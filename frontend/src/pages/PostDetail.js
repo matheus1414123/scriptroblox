@@ -460,13 +460,74 @@ export default function PostDetail() {
                         <div className="ml-6 mt-4 space-y-4 border-l-2 border-border pl-6">
                           {comment.replies.map((reply) => (
                             <div key={reply.id} className="space-y-2" data-testid={`reply-${reply.id}`}>
-                              <div>
-                                <p className="font-semibold text-sm">{reply.username}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  {new Date(reply.created_at).toLocaleString('pt-BR')}
-                                </p>
+                              <div className="flex items-start justify-between">
+                                <div>
+                                  <p className="font-semibold text-sm">{reply.username}</p>
+                                  <p className="text-xs text-muted-foreground">
+                                    {new Date(reply.created_at).toLocaleString('pt-BR')}
+                                    {reply.edited_at && ' (editado)'}
+                                  </p>
+                                </div>
+                                {user && reply.user_id === user.id && (
+                                  <div className="flex items-center space-x-1">
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => {
+                                        setEditingComment(reply.id);
+                                        setEditContent(reply.content);
+                                      }}
+                                      data-testid={`edit-reply-btn-${reply.id}`}
+                                    >
+                                      <Edit className="h-3 w-3" />
+                                    </Button>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => handleDeleteComment(reply.id)}
+                                      data-testid={`delete-reply-btn-${reply.id}`}
+                                    >
+                                      <Trash2 className="h-3 w-3" />
+                                    </Button>
+                                  </div>
+                                )}
                               </div>
-                              <p className="text-sm whitespace-pre-wrap">{reply.content}</p>
+                              
+                              {editingComment === reply.id ? (
+                                <div className="space-y-2">
+                                  <Textarea
+                                    value={editContent}
+                                    onChange={(e) => setEditContent(e.target.value)}
+                                    className="text-sm"
+                                    data-testid={`edit-reply-input-${reply.id}`}
+                                  />
+                                  <div className="flex space-x-2">
+                                    <Button
+                                      size="sm"
+                                      onClick={() => handleEditComment(reply.id)}
+                                      className="bg-[hsl(var(--brand-accent))]"
+                                      data-testid={`save-reply-edit-btn-${reply.id}`}
+                                    >
+                                      <Check className="h-3 w-3 mr-1" />
+                                      Salvar
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      onClick={() => {
+                                        setEditingComment(null);
+                                        setEditContent('');
+                                      }}
+                                      data-testid={`cancel-reply-edit-btn-${reply.id}`}
+                                    >
+                                      <X className="h-3 w-3 mr-1" />
+                                      Cancelar
+                                    </Button>
+                                  </div>
+                                </div>
+                              ) : (
+                                <p className="text-sm whitespace-pre-wrap">{reply.content}</p>
+                              )}
                             </div>
                           ))}
                         </div>
