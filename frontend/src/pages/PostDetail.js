@@ -67,7 +67,22 @@ export default function PostDetail() {
   const handleDownload = async (file) => {
     try {
       await axios.post(`${API}/posts/${id}/download`);
-      window.open(`${process.env.REACT_APP_BACKEND_URL}${file.filepath}`, '_blank');
+      
+      // Extract filename from filepath
+      const filename = file.filepath.split('/').pop();
+      
+      // Use the new download endpoint that forces download
+      const downloadUrl = `${process.env.REACT_APP_BACKEND_URL}/api/download/${filename}`;
+      
+      // Create a temporary link and trigger download
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = file.filename;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
       toast.success('Download iniciado!');
       // Refresh post to update stats
       fetchPost();
