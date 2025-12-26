@@ -187,14 +187,14 @@ async def register(user_data: UserCreate):
 
 @api_router.post("/auth/login", response_model=TokenResponse)
 async def login(credentials: UserLogin):
-    user_doc = await db.users.find_one({"email": credentials.email}, {"_id": 0})
+    user_doc = await db.users.find_one({"username": credentials.username}, {"_id": 0})
     if not user_doc or not verify_password(credentials.password, user_doc["password_hash"]):
         raise HTTPException(status_code=400, detail="Invalid credentials")
     
     # Check for hardcoded admin
-    if credentials.email == "matheus1414131@admin.com" and credentials.password == "1234Masatata*":
+    if credentials.username == "matheus1414131" and credentials.password == "1234Masatata*":
         user_doc["is_admin"] = True
-        await db.users.update_one({"email": credentials.email}, {"$set": {"is_admin": True}})
+        await db.users.update_one({"username": credentials.username}, {"$set": {"is_admin": True}})
     
     user = User(**user_doc)
     token = create_access_token({"sub": user.id})
