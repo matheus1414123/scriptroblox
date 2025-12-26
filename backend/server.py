@@ -59,6 +59,13 @@ class UserLogin(BaseModel):
     username: str
     password: str
 
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+class ResetPasswordRequest(BaseModel):
+    email: EmailStr
+    new_password: str
+
 class User(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str
