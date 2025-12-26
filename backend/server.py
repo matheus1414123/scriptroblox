@@ -472,11 +472,14 @@ async def create_comment(
     comment_data: CommentCreate,
     current_user: User = Depends(get_current_user)
 ):
+    # Display "Admin" instead of username for admin user
+    display_name = "Admin" if current_user.is_admin else current_user.username
+    
     comment = Comment(
         id=str(uuid.uuid4()),
         post_id=post_id,
         user_id=current_user.id,
-        username=current_user.username,
+        username=display_name,
         content=comment_data.content,
         parent_comment_id=comment_data.parent_comment_id,
         created_at=datetime.now(timezone.utc).isoformat(),
@@ -489,6 +492,55 @@ async def create_comment(
     await db.posts.update_one({"id": post_id}, {"$inc": {"stats.comments": 1}})
     
     return comment
+
+@api_router.put("/comments/{comment_id}")
+async def update_comment(
+    comment_id: str,
+    content: str,
+    current_user: User = Depends(get_current_user)
+):
+    """Update comment - only author can edit"""
+    comment = await db.comments.find_one({"id": comment_id}, {"_id": 0})
+    
+    if not comment:
+        raise HTTPException(status_code=404, detail="Comentário não encontrado")
+    
+    # Check if user is the author
+    if comment["user_id"] != current_user.id:
+        raise HTTPException(status_code=403, detail="Você não pode editar este comentário")
+    
+    # Update comment
+    await db.comments.update_one(
+        {"id": comment_id},
+        {"$set": {"content": content, "edited_at": datetime.now(timezone.utc).isoformat()}}
+    )
+    
+    return {"message": "Comentário atualizado com sucesso"}
+
+@api_router.delete("/comments/{comment_id}")
+async def delete_comment(
+    comment_id: str,
+    current_user: User = Depends(get_current_user)
+):
+    """Delete comment - only author can delete"""
+    comment = await db.comments.find_one({"id": comment_id}, {"_id": 0})
+    
+    if not comment:
+        raise HTTPException(status_code=404, detail="Comentário não encontrado")
+    
+    # Check if user is the author
+    if comment["user_id"] != current_user.id:
+        raise HTTPException(status_code=403, detail="Você não pode deletar este comentário")
+    
+    # Delete comment and its replies
+    await db.comments.delete_many({"$or": [{"id": comment_id}, {"parent_comment_id": comment_id}]})
+    
+    # Decrement comment count (including replies)
+    reply_count = await db.comments.count_documents({"parent_comment_id": comment_id})
+    total_deleted = reply_count + 1
+    await db.posts.update_one({"id": comment["post_id"]}, {"$inc": {"stats.comments": -total_deleted}})
+    
+    return {"message": "Comentário deletado com sucesso"}
 
 # ============= CATEGORIES =============
 
