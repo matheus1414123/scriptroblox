@@ -42,6 +42,9 @@ UPLOADS_DIR.mkdir(exist_ok=True)
 # Create the main app
 app = FastAPI()
 
+# IMPORTANT: Mount static files FIRST, before any routers
+app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
+
 # Create API router
 api_router = APIRouter(prefix="/api")
 
