@@ -24,10 +24,14 @@ export default function PostCard({ post }) {
         {post.cover_image && (
           <div className="aspect-video overflow-hidden bg-muted">
             <img
-              src={`${process.env.REACT_APP_BACKEND_URL}${post.cover_image}`}
+              src={`${process.env.REACT_APP_BACKEND_URL}/api/file/${post.cover_image.split('/').pop()}`}
               alt={post.title}
               className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
               data-testid="post-card-image"
+              onError={(e) => {
+                console.error('Image load error:', post.cover_image);
+                e.target.style.display = 'none';
+              }}
             />
           </div>
         )}
