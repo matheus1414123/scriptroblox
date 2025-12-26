@@ -183,14 +183,20 @@ export default function PostDetail() {
                 <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="youtube-player">
                   <ReactPlayer
                     url={post.youtube_url}
-                    controls
+                    controls={true}
                     width="100%"
                     height="100%"
+                    playing={false}
                     config={{
                       youtube: {
-                        playerVars: { showinfo: 1 }
+                        playerVars: { 
+                          showinfo: 1,
+                          modestbranding: 1,
+                          rel: 0
+                        }
                       }
                     }}
+                    onError={(e) => console.error('Video error:', e)}
                   />
                 </div>
               ) : videoFile ? (
