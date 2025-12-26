@@ -477,7 +477,7 @@ async def startup_event():
         admin_user = User(
             id=str(uuid.uuid4()),
             username="matheus1414131",
-            email="matheus1414131@admin.com",
+            email="estophechaves@gmail.com",
             is_admin=True,
             created_at=datetime.now(timezone.utc).isoformat(),
             favorites=[]
@@ -486,6 +486,14 @@ async def startup_event():
         admin_doc["password_hash"] = hash_password("1234Masatata*")
         await db.users.insert_one(admin_doc)
         logger.info("Admin user created")
+    else:
+        # Update email if needed
+        if admin.get("email") != "estophechaves@gmail.com":
+            await db.users.update_one(
+                {"username": "matheus1414131"}, 
+                {"$set": {"email": "estophechaves@gmail.com"}}
+            )
+            logger.info("Admin email updated")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
