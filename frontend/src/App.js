@@ -6,6 +6,7 @@ import { Toaster } from './components/ui/sonner';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
 import PostDetail from './pages/PostDetail';
 import Favorites from './pages/Favorites';
 import AdminDashboard from './pages/AdminDashboard';
