@@ -88,8 +88,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Search and Filters */}
-      <section className="py-12 px-6 border-b border-border">
+      {/* Search and Filters - STICKY */}
+      <section className="sticky top-[73px] z-40 py-6 px-6 bg-background/95 backdrop-blur-xl border-b border-border shadow-sm">
         <div className="max-w-7xl mx-auto">
           <form onSubmit={handleSearch} className="space-y-4">
             <div className="flex flex-col md:flex-row gap-4">
