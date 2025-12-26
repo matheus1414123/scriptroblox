@@ -17,6 +17,8 @@ import jwt
 import aiofiles
 import shutil
 from collections import defaultdict
+import random
+import resend
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
