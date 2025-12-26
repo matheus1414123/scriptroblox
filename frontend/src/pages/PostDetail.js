@@ -195,14 +195,108 @@ export default function PostDetail() {
           Voltar
         </Button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-8">
+        <div className="grid grid-cols-1 gap-12">
+          {/* Main Content - Full Width */}
+          <div className="space-y-8">
             {/* Video or Cover Image */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
+            >
+              {youtubeId ? (
+                <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="youtube-player">
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src={`https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`}
+                    title="YouTube video player"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                  />
+                </div>
+              ) : videoFile ? (
+                <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="video-player">
+                  <video
+                    src={`${process.env.REACT_APP_BACKEND_URL}/api/file/${videoFile.filepath.split('/').pop()}`}
+                    controls
+                    width="100%"
+                    height="100%"
+                    className="w-full h-full"
+                  />
+                </div>
+              ) : post.cover_image ? (
+                <img
+                  src={`${process.env.REACT_APP_BACKEND_URL}/api/file/${post.cover_image.split('/').pop()}`}
+                  alt={post.title}
+                  className="w-full rounded-xl"
+                  data-testid="cover-image"
+                />
+              ) : null}
+            </motion.div>
+
+            {/* Title and Description */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-4"
+            >
+              <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight" data-testid="post-title">
+                {post.title}
+              </h1>
+              
+              <div className="flex items-center space-x-6 text-sm text-muted-foreground">
+                <div className="flex items-center space-x-2" data-testid="post-stats">
+                  <Eye className="h-4 w-4" />
+                  <span>{post.stats?.views || 0} visualizações</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Download className="h-4 w-4" />
+                  <span>{post.stats?.downloads || 0} downloads</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Heart className="h-4 w-4" />
+                  <span>{post.stats?.favorites || 0} favoritos</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <MessageSquare className="h-4 w-4" />
+                  <span>{post.stats?.comments || 0} comentários</span>
+                </div>
+              </div>
+
+              {post.tags && post.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="text-sm px-3 py-1 bg-secondary rounded-md text-secondary-foreground"
+                      data-testid={`post-detail-tag-${index}`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="prose dark:prose-invert max-w-none">
+                <p className="text-base leading-relaxed whitespace-pre-wrap" data-testid="post-description">
+                  {post.description}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Comments Section and Sidebar Side by Side */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            {/* Comments Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="lg:col-span-2 space-y-6"
             >
               {youtubeId ? (
                 <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="youtube-player">
