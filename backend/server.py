@@ -394,6 +394,36 @@ async def download_file(filename: str):
         }
     )
 
+@api_router.get("/file/{filename}")
+async def serve_file(filename: str):
+    """Serve files (images, videos) for display"""
+    file_path = UPLOADS_DIR / filename
+    
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="File not found")
+    
+    # Determine media type based on extension
+    ext = filename.lower().split('.')[-1]
+    media_type_map = {
+        'png': 'image/png',
+        'jpg': 'image/jpeg',
+        'jpeg': 'image/jpeg',
+        'gif': 'image/gif',
+        'webp': 'image/webp',
+        'svg': 'image/svg+xml',
+        'ico': 'image/x-icon',
+        'mp4': 'video/mp4',
+        'webm': 'video/webm',
+        'mov': 'video/quicktime',
+    }
+    
+    media_type = media_type_map.get(ext, 'application/octet-stream')
+    
+    return FileResponse(
+        path=file_path,
+        media_type=media_type
+    )
+
 # ============= FAVORITES =============
 
 @api_router.post("/posts/{post_id}/favorite")
