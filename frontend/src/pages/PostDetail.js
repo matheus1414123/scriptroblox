@@ -203,9 +203,11 @@ export default function PostDetail() {
                 <div className="aspect-video bg-black rounded-xl overflow-hidden" data-testid="video-player">
                   <ReactPlayer
                     url={`${process.env.REACT_APP_BACKEND_URL}${videoFile.filepath}`}
-                    controls
+                    controls={true}
                     width="100%"
                     height="100%"
+                    playing={false}
+                    onError={(e) => console.error('Video error:', e)}
                   />
                 </div>
               ) : post.cover_image ? (
