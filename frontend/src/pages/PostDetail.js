@@ -156,6 +156,9 @@ export default function PostDetail() {
 
   const videoFile = post.files?.find(f => f.file_type === 'video');
   const hasYoutubeVideo = post.youtube_url && post.youtube_url.trim() !== '';
+  
+  // Debug log
+  console.log('Post data:', { youtube_url: post.youtube_url, hasYoutubeVideo, videoFile });
 
   return (
     <div className="min-h-screen py-12 px-6" data-testid="post-detail-page">
