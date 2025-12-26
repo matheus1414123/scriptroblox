@@ -388,7 +388,7 @@ export default function PostDetail() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="sticky top-24 space-y-6"
+              className="space-y-6 lg:sticky lg:bottom-6 lg:self-end"
             >
               {/* Actions */}
               <Card>
@@ -438,10 +438,10 @@ export default function PostDetail() {
                 </Card>
               )}
 
-              {/* Author Info */}
+              {/* Admin Info */}
               <Card>
                 <CardContent className="p-6 space-y-2">
-                  <h3 className="font-heading font-semibold text-lg">Autor</h3>
+                  <h3 className="font-heading font-semibold text-lg">Admin</h3>
                   <p className="text-muted-foreground">{post.author_username}</p>
                   <p className="text-sm text-muted-foreground">
                     Publicado em {new Date(post.created_at).toLocaleDateString('pt-BR')}
