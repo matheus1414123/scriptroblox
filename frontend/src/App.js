@@ -55,7 +55,6 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/post/:id" element={<PostDetail />} />
           <Route
             path="/favorites"
